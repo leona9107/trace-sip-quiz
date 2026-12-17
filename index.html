@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>今日你的情緒是什麼咖啡風味？</title>
+<meta name="claude:search" content="Trace & Sip 心靈咖啡所的故事情境式心理測驗：使用者走進一間雨天的咖啡館，依直覺選擇氣味、座位、陌生人的便條等七個場景，得到今日的情緒咖啡風味。結果可產生 1080×1920 暖棕色 IG 限動圖並一鍵儲存分享。類似 IG 互動測驗、情緒風味配方卡。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--sand:#f5ede0;--warm:#eddcca;--kraft:#c9a87a;--brown:#7a4e2d;--dark:#3b2412;--rust:#c05a35;--sage:#7a9e7e;--cream:#fdf8f1;
+--bg:light-dark(#f5ede0,#24170d);--card:light-dark(#fdf8f1,#33221478);--ink:light-dark(#3b2412,#f3e6d4);--soft:light-dark(#7a4e2d,#d6b892);--line:light-dark(#e2cfb6,#4d3624)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Noto Serif TC",serif;line-height:1.2;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--rust);outline-offset:3px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px clamp(16px,4vw,40px);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:baseline;gap:10px;text-decoration:none;color:var(--ink)}
+.logo b{font:700 22px "Noto Serif TC",serif;letter-spacing:.02em}
+.logo span{font-size:13px;color:var(--soft);letter-spacing:.2em}
+.top a.site{font-size:14px;color:var(--soft)}
+</style>
+<header class="top">
+  <a class="logo" href="https://weinora.github.io/my_website/"><b>Trace &amp; Sip</b><span>心靈咖啡所</span></a>
+  <a class="site" href="https://weinora.github.io/my_website/">回到官網 →</a>
+</header>
+
+<style>
+main{max-width:1180px;margin:0 auto;padding:clamp(20px,4vw,48px) clamp(16px,4vw,40px) 64px}
+.intro{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,5vw,64px);align-items:center}
+.hand{font:600 26px Caveat,cursive;color:var(--rust)}
+.intro h1{font-size:clamp(34px,5.4vw,54px);font-weight:900;margin:6px 0 18px}
+.intro p{font-size:17px;max-width:34em;color:var(--soft);margin:0 0 14px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 18px;margin:20px 0 28px;padding:0;list-style:none;font-size:14px}
+.facts li{border-top:1px solid var(--line);padding-top:8px}
+.facts b{display:block;font:700 22px "Noto Serif TC",serif;color:var(--ink)}
+.cta{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 28px;border:0;border-radius:999px;background:var(--dark);color:var(--cream);font-weight:700;font-size:17px;box-shadow:0 8px 24px #3b241233;transition:transform .2s}
+:root[data-theme=dark] .cta{background:var(--kraft);color:var(--dark)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .cta{background:var(--kraft);color:var(--dark)}}
+.cta:hover{transform:translateY(-2px)}
+.hero{border-radius:28px;overflow:hidden;aspect-ratio:4/5;background:var(--dark);box-shadow:0 30px 60px -30px #3b241288}
+.hero canvas{width:100%;height:100%;display:block}
+@media(max-width:760px){.intro{grid-template-columns:1fr}.hero{aspect-ratio:1/1;order:-1}}
+</style>
+<main>
+<section class="intro" id="intro">
+  <div>
+    <div class="hand">a little story for you</div>
+    <h1>今日你的情緒，<br>是什麼咖啡風味？</h1>
+    <p>不用說出心情，也不用分析自己。<br>傍晚下著雨，你推開一間咖啡館的木門——接下來，只要跟著直覺做選擇就好。</p>
+    <p>走完這段小故事，我們會為你調一杯「今日情緒咖啡」，再附上一張可以直接放進 IG 限動的風味卡。</p>
+    <ul class="facts"><li><b>7</b>個場景</li><li><b>約 2 分鐘</b>不用打字</li><li><b>6</b>種情緒風味</li></ul>
+    <button class="cta" id="start">推開木門 <span aria-hidden="true">→</span></button>
+  </div>
+  <div class="hero"><canvas id="heroCv" width="900" height="1000" aria-label="一杯拉花咖啡放在木桌上，旁邊有乾燥花與咖啡豆"></canvas></div>
+</section>
+
+<style>
+.quiz{max-width:720px;margin:0 auto}
+.bar{display:flex;align-items:center;gap:14px;margin-bottom:28px}
+.track{flex:1;height:6px;border-radius:9px;background:var(--line);overflow:hidden}
+.track i{display:block;height:100%;width:0;background:var(--brown);border-radius:9px;transition:width .4s}
+.back{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:none;font-size:14px}
+.count{font-size:14px;color:var(--soft);white-space:nowrap}
+.scene{animation:in .45s ease both}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+.tag{display:inline-block;font:600 24px Caveat,cursive;color:var(--rust);transform:rotate(-2deg)}
+.story{font-size:17px;color:var(--soft);margin:6px 0 10px}
+.scene h2{font-size:clamp(24px,3.8vw,32px);font-weight:700;margin-bottom:24px}
+.opts{display:grid;gap:12px}
+.opt{display:flex;gap:14px;align-items:center;text-align:start;min-height:64px;padding:14px 18px;border:1px solid var(--line);border-radius:18px;background:var(--card);font-size:17px;transition:border-color .2s,transform .2s,background .2s}
+.opt:hover{border-color:var(--kraft);transform:translateX(4px)}
+.opt.on{border-color:var(--brown);background:light-dark(#eddcca,#4d3624)}
+.opt i{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:700 20px Caveat,cursive;font-style:normal;background:light-dark(#f5ede0,#24170d);color:var(--brown)}
+</style>
+<section class="quiz" id="quiz" hidden>
+  <div class="bar">
+    <button class="back" id="back">← 上一步</button>
+    <div class="track"><i id="prog"></i></div>
+    <span class="count" id="count"></span>
+  </div>
+  <div id="scene"></div>
+</section>
+
+<style>
+.result{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:clamp(24px,5vw,56px);align-items:start}
+.story-img{position:sticky;top:20px}
+.story-img img{width:100%;aspect-ratio:9/16;border-radius:22px;display:block;box-shadow:0 30px 60px -28px #3b2412aa;background:var(--warm)}
+.story-img small{display:block;text-align:center;color:var(--soft);font-size:13px;margin-top:10px}
+.r-type{display:inline-block;padding:4px 16px;border-radius:999px;background:var(--brown);color:var(--cream);font-weight:700;letter-spacing:.15em;font-size:15px}
+.result h2{font-size:clamp(32px,5vw,48px);font-weight:900;margin:14px 0 10px}
+.r-quote{font:500 20px/1.7 "Noto Serif TC",serif;margin:0 0 18px}
+.r-desc{color:var(--soft);font-size:17px;margin:0 0 22px}
+.notes{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px;padding:0;list-style:none}
+.notes li{padding:6px 14px;border:1px dashed var(--kraft);border-radius:999px;font-size:14px}
+.box{border-radius:20px;padding:20px 22px;margin-bottom:16px;background:var(--card);border:1px solid var(--line)}
+.box h3{font-size:18px;margin-bottom:8px}
+.box p{margin:0}
+.need{background:var(--dark);color:var(--cream);border:0}
+.need h3{color:var(--kraft)}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 14px}
+.ghost{min-height:52px;padding:0 22px;border-radius:999px;border:1px solid var(--brown);background:none;font-weight:700}
+.how{font-size:15px;color:var(--soft);padding-inline-start:1.2em;margin:8px 0 0}
+.how li{margin-bottom:4px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--dark);color:var(--cream);padding:12px 22px;border-radius:999px;font-size:15px;box-shadow:0 10px 30px #0005;max-width:calc(100% - 32px);text-align:center}
+@media(max-width:820px){.result{grid-template-columns:1fr}.story-img{position:static;max-width:340px;margin:0 auto}}
+</style>
+<section class="result" id="result" hidden>
+  <div class="story-img">
+    <img id="storyImg" alt="你的情緒咖啡限動圖">
+    <small>1080 × 1920 限動尺寸 · 手機可長按圖片儲存</small>
+  </div>
+  <div>
+    <div class="hand">今天的你，是這個風味——</div>
+    <span class="r-type" id="rType"></span>
+    <h2 id="rName"></h2>
+    <p class="r-quote" id="rQuote"></p>
+    <ul class="notes" id="rNotes"></ul>
+    <p class="r-desc" id="rDesc"></p>
+    <div class="box need"><h3>今天你需要的感受</h3><p id="rNeed"></p></div>
+    <div class="box"><h3>給你的 10 分鐘小儀式</h3><p id="rRitual"></p></div>
+    <div class="acts">
+      <button class="cta" id="save">儲存／分享限動圖 <span aria-hidden="true">↓</span></button>
+      <button class="ghost" id="copy">複製分享文案</button>
+      <button class="ghost" id="again">再走一次故事</button>
+    </div>
+    <ol class="how">
+      <li>按「儲存／分享限動圖」，把圖片存到相簿（手機長按圖片也可以）。</li>
+      <li>打開 IG → 新增限時動態 → 選這張圖。</li>
+      <li>加上 @trace_and_sip.coffee 和 #今天你Trace了嗎，讓朋友也來測測看。</li>
+    </ol>
+  </div>
+</section>
+</main>
+<div class="toast" id="toast" hidden></div>
+<style>
+.sheet{position:fixed;inset:0;background:#1a0f08e6;display:grid;place-items:center;padding:20px;z-index:9}
+.sheet div{display:grid;gap:14px;justify-items:center;max-height:100%}
+.sheet img{max-height:72vh;max-width:100%;border-radius:18px;-webkit-touch-callout:default;user-select:auto}
+.sheet p{margin:0;color:#fdf8f1;text-align:center;font-size:16px}
+.sheet button{min-height:48px;padding:0 26px;border-radius:999px;border:0;background:#c9a87a;color:#3b2412;font-weight:700}
+</style>
+<div class="sheet" id="sheet" hidden><div>
+  <img id="bigImg" alt="你的情緒咖啡限動圖，長按可儲存">
+  <p><b>手機：長按圖片 →「儲存到照片」</b><br>電腦：在圖片上按右鍵 →「另存圖片」<br>再打開 IG 限動，選這張圖就完成了</p>
+  <button id="close">好，我存好了</button>
+</div></div>
+
+<script>
+{
+const R={
+ caramel:{name:'焦糖海鹽燕麥拿鐵',type:'溫柔緩衝型',q:['最近是不是撐得太久了？','今晚，對自己溫柔一點。'],notes:['焦糖的厚實甜感','一點點海鹽','綿密燕麥奶'],
+  desc:'你這陣子大概一直在「再忍一下」。焦糖的甜包住海鹽的鹹，就像有人替你擋掉一點點外面的風——你不需要更堅強，只需要一個軟軟的緩衝墊。',
+  need:'被溫柔接住，不用解釋、也不用表現得很好。',ritual:'今晚洗完澡後，用雙手捧著一杯溫熱的飲料，慢慢喝完，什麼都不做。對自己說一句：「今天辛苦了。」',
+  crema:['#c98b4e','#8a5226'],art:'lattice',art2:'#a8642a'},
+ yirga:{name:'耶加雪菲淺焙手沖',type:'輕盈呼吸型',q:['把腦袋裡的雜訊放下，','讓今天輕一點就好。'],notes:['茉莉花香','明亮柑橘','紅茶般的尾韻'],
+  desc:'你的心裡塞了太多待辦、訊息與別人的聲音。淺焙的花果香清爽透亮，提醒你：留白不是浪費，是讓自己重新透氣。',
+  need:'一點留白和呼吸的空間，讓思緒慢慢沉澱。',ritual:'把手機調成勿擾 10 分鐘，打開窗戶，數著呼吸：吸氣 4 秒、停 2 秒、吐氣 6 秒，重複五輪。',
+  crema:['#b9773b','#6e3b14'],art:'clear',art2:'#e9c79a'},
+ brown:{name:'黑糖肉桂暖拿鐵',type:'暖心陪伴型',q:['不用一個人扛著，','有人在旁邊，也很好。'],notes:['黑糖焦香','溫暖肉桂','烘烤堅果感'],
+  desc:'你最近也許有點孤單，或是習慣什麼都自己來。黑糖和肉桂是冬天裡會讓人想靠近的味道——今天，試著讓別人也靠近你一點。',
+  need:'被陪伴的溫度，有人聽你說、或只是安靜坐在一起。',ritual:'傳一則訊息給一個好久沒聊的人，不用理由，就說：「突然想到你。」',
+  crema:['#a4693a','#5b3215'],art:'heart',art2:'#fbf1e2'},
+ citrus:{name:'柑橘氣泡冷萃',type:'重新開機型',q:['卡住的時候，','換一口氣再出發。'],notes:['甜橙果香','清脆氣泡','冷萃的乾淨尾韻'],
+  desc:'你不是沒力氣，只是被困在同一個節奏裡太久。氣泡和柑橘像一記輕輕的提醒：換個角度、換口空氣，你其實已經準備好往下一步走了。',
+  need:'重新啟動的能量，一點新鮮感和小小的改變。',ritual:'走一條平常不走的路回家，或是換一首從沒聽過的歌，留意三件「今天才第一次看到」的小事。',
+  crema:['#d8913c','#8c4a12'],art:'orange',art2:'#f2b25a'},
+ lavender:{name:'薰衣草蜂蜜拿鐵',type:'安靜獨處型',q:['今天不必回應所有人，','先回應自己。'],notes:['淡淡薰衣草','溫潤蜂蜜','絲滑奶泡'],
+  desc:'你一直在照顧別人的需要，自己的聲音反而最小。薰衣草的安靜和蜂蜜的柔和，是一段只屬於你的時間——關上門，不需要對任何人交代。',
+  need:'安靜的獨處，好好聽聽自己真正想要什麼。',ritual:'在紙上寫下「我現在其實想……」，連寫三句，不修改、不評價，寫完就收起來。',
+  crema:['#b68a6a','#6b4a3a'],art:'leaf',art2:'#fbf3ea'},
+ mocha:{name:'榛果可可摩卡',type:'小確幸獎勵型',q:['你已經很努力了，','值得一點甜。'],notes:['濃郁可可','烘焙榛果','一球鮮奶油'],
+  desc:'你最近其實做得很好，只是一直忘了犒賞自己。可可與榛果是最直接的快樂——今天不談效率，好好享受一份「沒有理由」的甜。',
+  need:'一點甜的獎勵，承認自己的努力值得被慶祝。',ritual:'今天替自己挑一個小禮物：一塊喜歡的甜點、一束花，或提早 30 分鐘下班。拍下來，當作給自己的勳章。',
+  crema:['#8a5232','#4a2514'],art:'swirl',art2:'#f6e6d0'}
+};
+const Q=[
+ {tag:'scent · 氣味',s:'傍晚，下起了小雨。你在巷口看見一扇亮著暖光的木門，推門而入。',h:'最先抓住你注意力的是——',o:[
+  ['空氣裡飄著剛熬好的焦糖甜香',{caramel:2,mocha:1}],['角落黑膠唱機，正轉著一首慢慢的老爵士',{lavender:2,brown:1}],['窗邊一束光，安靜地落在一張空木桌上',{yirga:2,lavender:1}],['吧台傳來冰塊撞擊玻璃杯的清脆聲',{citrus:2,mocha:1}]]},
+ {tag:'seat · 座位',s:'店裡還剩幾個位子，店員笑著說：「坐你喜歡的地方就好。」',h:'你走向——',o:[
+  ['被抱枕包圍的角落沙發，可以整個人陷進去',{caramel:2}],['面向窗外的單人吧台，背對所有人',{lavender:2,yirga:1}],['長木桌的一端，旁邊有人正安靜地看書',{brown:2}],['半戶外的小陽台，有一點點風',{citrus:2,yirga:1}]]},
+ {tag:'stranger · 陌生人',s:'隔壁的陌生人起身離開時，一張便條紙輕輕飄到你腳邊。',h:'你希望上面寫著——',o:[
+  ['「辛苦了，今天到這裡就好。」',{caramel:2}],['「沒關係，慢慢來。」',{yirga:2,lavender:1}],['「我也是一個人來的，要一起看雨嗎？」',{brown:2}],['「明天，會是新的一頁。」',{citrus:2}]]},
+ {tag:'card · 配方卡',s:'店員送來一張空白的「情緒配方卡」：「寫下今天想留在這裡的東西。」',h:'你會——',o:[
+  ['寫滿一整面，把今天發生的事都倒出來',{brown:2,caramel:1}],['只寫一個詞，然後盯著它看很久',{lavender:2}],['什麼字都不寫，隨手畫一些線條',{yirga:2}],['寫下今天一件小小的好事',{mocha:2}]]},
+ {tag:'waiting · 等待',s:'咖啡還在萃取，空氣裡有豆子的香氣。',h:'等待的時候，你的手——',o:[
+  ['捧著溫熱的水杯，汲取一點溫度',{caramel:2,brown:1}],['把手機翻面，蓋在桌上',{yirga:2,lavender:1}],['翻著桌上的甜點菜單',{mocha:2}],['在桌面上跟著音樂輕敲節拍',{citrus:2}]]},
+ {tag:'rain · 雨聲',s:'窗外的雨忽然大了起來，玻璃上滑下一道道水痕。',h:'你心裡浮現的念頭是——',o:[
+  ['「太好了，有理由再多待一下。」',{lavender:2,caramel:1}],['「希望等一下有人能一起撐傘回家。」',{brown:2}],['「等雨停了，空氣一定很乾淨。」',{citrus:2,yirga:1}],['「那就……再點一份甜的吧。」',{mocha:2}]]},
+ {tag:'leaving · 離開',s:'該回家了。門口的竹籃裡放著幾樣小東西，旁邊寫著「帶一樣走吧」。',h:'你帶走的是——',o:[
+  ['一顆包著牛皮紙的海鹽焦糖',{caramel:2,mocha:1}],['一枚夾著乾燥花的書籤',{yirga:2,lavender:1}],['一張可以寄給朋友的明信片',{brown:2}],['一顆寫著「GO」的咖啡豆徽章',{citrus:2,mocha:1}]]}
+];
+const $=id=>document.getElementById(id);
+let st={step:-1,ans:[]};
+const views=['intro','quiz','result'];
+const show=v=>{views.forEach(x=>$(x).hidden=x!==v);scrollTo({top:0,behavior:'smooth'})};
+
+function renderQ(){
+ const q=Q[st.step];show('quiz');
+ $('prog').style.width=((st.step)/Q.length*100)+'%';
+ $('count').textContent=(st.step+1)+' / '+Q.length;
+ $('back').textContent=st.step?'← 上一步':'← 門外';
+ $('scene').innerHTML=`<div class="scene"><span class="tag">${q.tag}</span><p class="story">${q.s}</p><h2>${q.h}</h2><div class="opts">${q.o.map((o,i)=>`<button class="opt${st.ans[st.step]===i?' on':''}" data-i="${i}"><i>${'abcd'[i]}</i><span>${o[0]}</span></button>`).join('')}</div></div>`;
+ hot();
+}
+function pick(i){
+ st.ans[st.step]=i;st.ans.length=st.step+1;
+ const b=$('scene').querySelectorAll('.opt');b.forEach(x=>x.classList.toggle('on',+x.dataset.i===i));
+ setTimeout(()=>{st.step++;st.step<Q.length?renderQ():finish()},260);
+}
+function score(){
+ const s={};Object.keys(R).forEach(k=>s[k]=0);
+ st.ans.forEach((a,qi)=>{const w=Q[qi].o[a][1];for(const k in w)s[k]+=w[k]*(1+qi*0.01)});
+ return Object.keys(s).sort((a,b)=>s[b]-s[a])[0];
+}
+let cur=null,curBlob=null;
+async function finish(){
+ st.step=Q.length;const k=score();cur=k;const r=R[k];
+ $('rType').textContent=r.type;$('rName').textContent=r.name;
+ $('rQuote').textContent='「'+r.q.join('')+'」';
+ $('rNotes').innerHTML=r.notes.map(n=>`<li>${n}</li>`).join('');
+ $('rDesc').textContent=r.desc;$('rNeed').textContent=r.need;$('rRitual').textContent=r.ritual;
+ show('result');hot();
+ $('storyImg').removeAttribute('src');
+ const cv=await drawStory(r);
+ $('storyImg').src=cv.toDataURL('image/png');
+ curBlob=await new Promise(res=>cv.toBlob(res,'image/png'));
+}
+
+/* ---------- drawing ---------- */
+function rnd(seed){return()=>{seed=(seed*16807)%2147483647;return(seed-1)/2147483646}}
+function cup(c,x,y,w,r,rand){
+ const h=w*.62;
+ // saucer
+ c.save();c.fillStyle='#00000030';c.beginPath();c.ellipse(x,y+h*.92,w*.78,w*.2,0,0,7);c.fill();
+ let g=c.createLinearGradient(0,y+h*.7,0,y+h*1.05);g.addColorStop(0,'#f4ece0');g.addColorStop(1,'#cdbba3');
+ c.fillStyle=g;c.beginPath();c.ellipse(x,y+h*.84,w*.72,w*.17,0,0,7);c.fill();
+ c.fillStyle='#e6d8c4';c.beginPath();c.ellipse(x,y+h*.8,w*.5,w*.1,0,0,7);c.fill();
+ // handle
+ c.strokeStyle='#d9cbb6';c.lineWidth=w*.07;c.beginPath();c.ellipse(x+w*.43,y+h*.3,w*.2,h*.26,0,-1.4,1.6);c.stroke();
+ c.strokeStyle='#efe5d6';c.lineWidth=w*.035;c.stroke();
+ // body
+ g=c.createLinearGradient(x-w/2,0,x+w/2,0);g.addColorStop(0,'#d8c9b2');g.addColorStop(.35,'#f6efe4');g.addColorStop(1,'#bfae95');
+ c.fillStyle=g;c.beginPath();c.moveTo(x-w/2,y);c.bezierCurveTo(x-w/2,y+h*.75,x-w*.3,y+h*.86,x,y+h*.86);c.bezierCurveTo(x+w*.3,y+h*.86,x+w/2,y+h*.75,x+w/2,y);c.closePath();c.fill();
+ c.save();c.clip();c.fillStyle='#8a6a4a';for(let i=0;i<140;i++){c.globalAlpha=.25+rand()*.4;c.beginPath();c.arc(x-w/2+rand()*w,y+rand()*h,1+rand()*w*.006,0,7);c.fill()}c.restore();c.globalAlpha=1;
+ // rim + crema
+ c.fillStyle='#f3ebdf';c.beginPath();c.ellipse(x,y,w/2,w*.16,0,0,7);c.fill();
+ g=c.createRadialGradient(x,y,w*.05,x,y,w*.46);g.addColorStop(0,r.crema[0]);g.addColorStop(1,r.crema[1]);
+ c.fillStyle=g;c.beginPath();c.ellipse(x,y+w*.005,w*.46,w*.14,0,0,7);c.fill();
+ c.save();c.beginPath();c.ellipse(x,y+w*.005,w*.46,w*.14,0,0,7);c.clip();
+ const milk='#f6ead8';c.fillStyle=milk;c.strokeStyle=r.art2;c.lineCap='round';
+ if(r.art!=='clear'){c.globalAlpha=.92;c.beginPath();c.ellipse(x,y+w*.01,w*.3,w*.09,0,0,7);c.fill();c.globalAlpha=1}
+ if(r.art==='lattice'){c.lineWidth=w*.012;for(let i=-3;i<=3;i++){c.beginPath();c.moveTo(x-w*.38,y+i*w*.03);c.quadraticCurveTo(x,y+i*w*.03+w*.02,x+w*.38,y+i*w*.03);c.stroke();c.beginPath();c.moveTo(x+i*w*.09-w*.06,y-w*.12);c.lineTo(x+i*w*.09+w*.06,y+w*.12);c.stroke()}}
+ if(r.art==='heart'){c.fillStyle=r.crema[1];c.beginPath();c.ellipse(x,y+w*.01,w*.16,w*.05,0,0,7);c.fill();c.fillStyle=milk;const s=w*.12;c.beginPath();c.moveTo(x,y+s*.55);c.bezierCurveTo(x-s*1.6,y-s*.1,x-s*.6,y-s*.75,x,y-s*.2);c.bezierCurveTo(x+s*.6,y-s*.75,x+s*1.6,y-s*.1,x,y+s*.55);c.fill()}
+ if(r.art==='leaf'){c.strokeStyle=r.crema[1];c.lineWidth=w*.01;for(let i=0;i<6;i++){c.beginPath();c.ellipse(x-w*.18+i*w*.065,y+w*.01,w*.018,w*.07-i*w*.006,0,0,7);c.stroke()}c.beginPath();c.moveTo(x-w*.24,y+w*.01);c.lineTo(x+w*.24,y+w*.01);c.stroke()}
+ if(r.art==='swirl'){c.strokeStyle=r.crema[1];c.lineWidth=w*.012;c.beginPath();for(let t=0;t<16;t+=.1){const rr=t*w*.017;c.lineTo(x+Math.cos(t)*rr,y+w*.01+Math.sin(t)*rr*.3)}c.stroke()}
+ if(r.art==='orange'){c.globalAlpha=1;c.fillStyle='#ffffff55';for(let i=0;i<40;i++){c.beginPath();c.arc(x-w*.4+rand()*w*.8,y-w*.1+rand()*w*.2,1+rand()*w*.008,0,7);c.fill()}c.fillStyle='#f2a641';c.beginPath();c.arc(x+w*.12,y-w*.02,w*.08,0,7);c.fill();c.strokeStyle='#fde2b0';c.lineWidth=w*.006;for(let i=0;i<8;i++){c.beginPath();c.moveTo(x+w*.12,y-w*.02);c.lineTo(x+w*.12+Math.cos(i*.785)*w*.07,y-w*.02+Math.sin(i*.785)*w*.07);c.stroke()}}
+ if(r.art==='clear'){c.fillStyle='#ffffff30';c.beginPath();c.ellipse(x-w*.12,y-w*.03,w*.14,w*.03,-.1,0,7);c.fill()}
+ c.restore();c.restore();
+}
+function flowers(c,x,y,s,ang,rand){
+ c.save();c.translate(x,y);c.rotate(ang);c.strokeStyle='#8b6a48';c.lineWidth=2;
+ for(let b=0;b<7;b++){const L=s*(.6+rand()*.5),a=-.6+b*.2;c.beginPath();c.moveTo(0,0);const ex=Math.cos(a)*L,ey=Math.sin(a)*L;c.quadraticCurveTo(ex*.5,ey*.5-10,ex,ey);c.stroke();
+  for(let i=0;i<9;i++){c.fillStyle=rand()>.5?'#f6ecdc':'#e8d6bc';c.beginPath();c.arc(ex+(rand()-.5)*s*.18,ey+(rand()-.5)*s*.18,3+rand()*5,0,7);c.fill()}}
+ c.restore();
+}
+function bean(c,x,y,s,a){c.save();c.translate(x,y);c.rotate(a);c.fillStyle='#4a2a14';c.beginPath();c.ellipse(0,0,s,s*.7,0,0,7);c.fill();c.strokeStyle='#2a160a';c.lineWidth=s*.14;c.beginPath();c.moveTo(-s*.75,0);c.quadraticCurveTo(0,s*.3,s*.75,0);c.stroke();c.restore()}
+function heartLine(c,x,y,s,a){c.save();c.translate(x,y);c.rotate(a);c.strokeStyle='#fdf8f1';c.lineWidth=5;c.lineJoin='round';c.beginPath();c.moveTo(0,s*.6);c.bezierCurveTo(-s*1.3,-s*.1,-s*.5,-s*.9,0,-s*.25);c.bezierCurveTo(s*.5,-s*.9,s*1.3,-s*.1,0,s*.6);c.stroke();c.restore()}
+function spark(c,x,y,s,a){c.save();c.translate(x,y);c.strokeStyle='#fdf8f1';c.lineWidth=7;c.lineCap='round';for(let i=0;i<3;i++){const t=a+i*.6;c.beginPath();c.moveTo(Math.cos(t)*s*.4,Math.sin(t)*s*.4);c.lineTo(Math.cos(t)*s,Math.sin(t)*s);c.stroke()}c.restore()}
+function paper(c,x,y,w,h,rand,tilt){
+ c.save();c.translate(x+w/2,y+h/2);c.rotate(tilt);c.shadowColor='#3b241255';c.shadowBlur=18;c.shadowOffsetY=6;
+ c.fillStyle='#f6ecdc';c.beginPath();c.moveTo(-w/2,-h/2);
+ for(let i=0;i<=24;i++)c.lineTo(-w/2+w*i/24,-h/2+(rand()-.5)*10);
+ for(let i=0;i<=10;i++)c.lineTo(w/2+(rand()-.5)*12,-h/2+h*i/10);
+ for(let i=24;i>=0;i--)c.lineTo(-w/2+w*i/24,h/2+(rand()-.5)*10);
+ for(let i=10;i>=0;i--)c.lineTo(-w/2+(rand()-.5)*12,-h/2+h*i/10);
+ c.fill();c.shadowColor='transparent';c.fillStyle='#c9a87a22';for(let i=0;i<60;i++){c.beginPath();c.arc((rand()-.5)*w,(rand()-.5)*h,1+rand()*3,0,7);c.fill()}
+ c.restore();
+}
+function fit(c,t,max,size,font){let s=size;do{c.font=font.replace('S',s+'px')}while(c.measureText(t).width>max&&(s-=4)>20);return s}
+function bg(c,W,H,rand){
+ let g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#5a3a22');g.addColorStop(.45,'#a7784e');g.addColorStop(1,'#4a2c16');c.fillStyle=g;c.fillRect(0,0,W,H);
+ for(let i=0;i<14;i++){const x=rand()*W,y=rand()*H*.6,r=60+rand()*160;g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,'rgba(255,214,160,.35)');g.addColorStop(1,'rgba(255,214,160,0)');c.fillStyle=g;c.fillRect(x-r,y-r,r*2,r*2)}
+ // table
+ g=c.createLinearGradient(0,H*.62,0,H);g.addColorStop(0,'#7a4e2d');g.addColorStop(1,'#3b2412');c.fillStyle=g;c.fillRect(0,H*.62,W,H*.38);
+ c.strokeStyle='#00000022';c.lineWidth=2;for(let i=0;i<22;i++){const yy=H*.63+rand()*H*.37;c.beginPath();c.moveTo(0,yy);c.bezierCurveTo(W*.3,yy+(rand()-.5)*20,W*.7,yy+(rand()-.5)*20,W,yy);c.stroke()}
+ g=c.createRadialGradient(W/2,H*.45,W*.2,W/2,H*.5,W*1.1);g.addColorStop(0,'rgba(255,230,190,.25)');g.addColorStop(1,'rgba(30,15,5,.55)');c.fillStyle=g;c.fillRect(0,0,W,H);
+}
+async function fonts(txt){try{await Promise.all(['900 96px "Noto Serif TC"','700 60px "Noto Serif TC"','500 46px "Noto Serif TC"','700 40px "Noto Sans TC"','500 34px "Noto Sans TC"','700 40px Caveat'].map(f=>document.fonts.load(f,txt)))}catch(e){}}
+async function drawStory(r){
+ const W=1080,H=1920,cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');const rand=rnd(r.name.length*977+7);
+ await fonts('Trace & Sip 心靈咖啡所我的情緒咖啡是……你也來測測看，現在的自己是什麼風味。#今天你Trace了嗎@trace_and_sip.coffee'+r.name+r.type+r.q.join(''));
+ bg(c,W,H,rand);
+ const ser='"Noto Serif TC",serif',san='"Noto Sans TC",sans-serif';
+ c.textAlign='center';c.textBaseline='middle';
+ // header
+ c.fillStyle='#fdf8f1';c.font='500 66px '+ser;c.fillText('Trace & Sip',W/2,290);
+ c.strokeStyle='#fdf8f1aa';c.lineWidth=3;c.beginPath();c.moveTo(150,290);c.lineTo(310,290);c.moveTo(770,290);c.lineTo(930,290);c.stroke();
+ c.font='500 32px '+san;c.letterSpacing='10px';c.fillText('心靈咖啡所',W/2+5,355);c.letterSpacing='0px';
+ // label
+ paper(c,250,410,580,110,rand,-.012);c.fillStyle='#3b2412';c.font='700 50px '+ser;c.fillText('我的情緒咖啡是……',W/2,467);
+ // name
+ c.save();c.shadowColor='#fdf8f1';c.shadowBlur=30;c.fillStyle='#3b2412';fit(c,r.name,900,104,'900 S '+ser);c.fillText(r.name,W/2,620);c.fillText(r.name,W/2,620);c.restore();
+ // pill
+ c.font='700 42px '+san;c.letterSpacing='8px';const pw=c.measureText(r.type).width+80;c.fillStyle='#7a4e2d';c.beginPath();c.roundRect(W/2-pw/2,690,pw,78,39);c.fill();c.fillStyle='#fdf8f1';c.fillText(r.type,W/2+4,731);c.letterSpacing='0px';
+ // quote
+ c.save();c.shadowColor='#fdf8f1cc';c.shadowBlur=24;c.fillStyle='#3b2412';c.font='500 48px '+ser;c.fillText('「'+r.q[0],W/2,850);c.fillText(r.q[1]+'」',W/2,925);c.restore();
+ // doodles
+ heartLine(c,170,760,46,-.2);heartLine(c,215,860,30,.15);spark(c,880,500,70,-1.9);spark(c,190,1060,62,-2.6);
+ // cup + props
+ flowers(c,1040,1180,260,2.6,rand);
+ cup(c,W/2-40,1190,560,r,rand);
+ flowers(c,40,1600,240,-.5,rand);
+ bean(c,890,1440,26,.4);bean(c,960,1500,22,-.6);bean(c,860,1560,24,1.1);bean(c,160,1420,20,-.3);
+ // bottom tag
+ paper(c,300,1530,560,170,rand,-.03);c.fillStyle='#3b2412';c.font='700 44px '+san;c.save();c.translate(W/2+10,1615);c.rotate(-.03);c.fillText('你也來測測看，',-20,-36);c.fillText('現在的自己是什麼風味。',0,32);c.restore();
+ c.fillStyle='#fdf8f1';c.font='500 36px '+san;c.fillText('#今天你Trace了嗎',W/2,1745);
+ c.globalAlpha=.75;c.font='500 28px '+san;c.fillText('@trace_and_sip.coffee',W/2,1795);c.globalAlpha=1;
+ return cv;
+}
+async function hero(){
+ const cv=$('heroCv'),c=cv.getContext('2d'),W=cv.width,H=cv.height,rand=rnd(42);
+ await fonts('Trace & Sip 心靈咖啡所');
+ bg(c,W,H,rand);
+ c.textAlign='center';c.fillStyle='#fdf8f1';c.font='500 54px "Noto Serif TC",serif';c.fillText('Trace & Sip',W/2,150);
+ c.font='500 26px "Noto Sans TC",sans-serif';c.letterSpacing='8px';c.fillText('心靈咖啡所',W/2+4,200);c.letterSpacing='0px';
+ c.font='700 46px Caveat,cursive';c.fillStyle='#f6ecdc';c.fillText('trace your mind, sip your peace',W/2,300);
+ heartLine(c,150,400,40,-.2);spark(c,760,380,60,-1.9);
+ flowers(c,900,620,240,2.6,rand);cup(c,W/2-30,640,480,R.caramel,rand);flowers(c,20,940,220,-.5,rand);
+ bean(c,760,880,24,.4);bean(c,820,930,20,-.6);bean(c,150,860,20,-.3);
+}
+hero();
+
+/* ---------- share ---------- */
+let dlP=null;try{dlP=window.claude?.use?.('downloads')??null}catch(e){}
+const toast=t=>{const e=$('toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,3600)};
+async function save(){
+ if(!curBlob){toast('圖片還在烘焙中，請稍等一下');return}
+ const fn='TraceSip-'+R[cur].type+'.png';
+ const dl=dlP?await Promise.race([dlP,new Promise(r=>setTimeout(()=>r(null),1500))]).catch(()=>null):null;
+ if(dl){try{await dl.save({filename:fn,data:curBlob});toast('完成！打開 IG 限動，選這張圖就能分享');return}catch(e){if(e?.code==='declined')return}}
+ const framed=(()=>{try{return self!==top}catch(e){return true}})();
+ if(!framed){
+  const file=new File([curBlob],fn,{type:'image/png'});
+  try{if(navigator.canShare?.({files:[file]})){await navigator.share({files:[file],text:shareText()});return}}catch(e){if(e?.name==='AbortError')return}
+  try{const a=document.createElement('a');a.href=URL.createObjectURL(curBlob);a.download=fn;document.body.append(a);a.click();a.remove();toast('已下載，打開 IG 限動選這張圖');return}catch(e){}
+ }
+ $('bigImg').src=$('storyImg').src;$('sheet').hidden=false;
+}
+const shareText=()=>`我的情緒咖啡是「${R[cur].name}」（${R[cur].type}）☕ ${R[cur].q.join('')} 你也來測測看，現在的自己是什麼風味？ @trace_and_sip.coffee #今天你Trace了嗎 #把焦慮留在咖啡裡`;
+async function copy(){try{await navigator.clipboard.writeText(shareText());toast('文案已複製，貼到限動或貼文吧')}catch(e){toast('無法自動複製，請手動選取')}}
+
+/* ---------- state ---------- */
+function hot(){window.claude?.hot?.snapshot(()=>st)}
+function start(d){if(d&&Array.isArray(d.ans)){st={step:d.step??-1,ans:d.ans}}
+ if(st.step>=Q.length)finish();else if(st.step>=0)renderQ();}
+$('start').onclick=()=>{st={step:0,ans:[]};renderQ()};
+$('back').onclick=()=>{if(st.step>0){st.step--;renderQ()}else{st.step=-1;show('intro');hot()}};
+$('scene').onclick=e=>{const b=e.target.closest('.opt');if(b)pick(+b.dataset.i)};
+addEventListener('keydown',e=>{if(!$('quiz').hidden&&/^[1-4a-d]$/i.test(e.key)){const i='1234'.indexOf(e.key)>-1?'1234'.indexOf(e.key):'abcd'.indexOf(e.key.toLowerCase());pick(i)}});
+$('save').onclick=save;$('close').onclick=()=>$('sheet').hidden=true;$('copy').onclick=copy;$('again').onclick=()=>{st={step:0,ans:[]};renderQ()};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
