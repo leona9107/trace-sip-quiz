@@ -231,10 +231,8 @@ async function finish(){
  $('rNotes').innerHTML=r.notes.map(n=>`<li>${n}</li>`).join('');
  $('rDesc').textContent=r.desc;$('rNeed').textContent=r.need;$('rRitual').textContent=r.ritual;
  show('result');hot();
- $('storyImg').removeAttribute('src');
- const cv=await drawStory(r);
- $('storyImg').src=cv.toDataURL('image/png');
- curBlob=await new Promise(res=>cv.toBlob(res,'image/png'));
+ curBlob=null;$('storyImg').src='stories/'+k+'.jpg';
+ try{curBlob=await (await fetch('stories/'+k+'.jpg')).blob()}catch(e){}
 }
 
 /* ---------- drawing ---------- */
@@ -345,13 +343,13 @@ hero();
 let dlP=null;try{dlP=window.claude?.use?.('downloads')??null}catch(e){}
 const toast=t=>{const e=$('toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,3600)};
 async function save(){
- if(!curBlob){toast('圖片還在烘焙中，請稍等一下');return}
- const fn='TraceSip-'+R[cur].type+'.png';
+ if(!curBlob){$('bigImg').src=$('storyImg').src;$('sheet').hidden=false;return}
+ const fn='TraceSip-'+R[cur].type+'.jpg';
  const dl=dlP?await Promise.race([dlP,new Promise(r=>setTimeout(()=>r(null),1500))]).catch(()=>null):null;
  if(dl){try{await dl.save({filename:fn,data:curBlob});toast('完成！打開 IG 限動，選這張圖就能分享');return}catch(e){if(e?.code==='declined')return}}
  const framed=(()=>{try{return self!==top}catch(e){return true}})();
  if(!framed){
-  const file=new File([curBlob],fn,{type:'image/png'});
+  const file=new File([curBlob],fn,{type:'image/jpeg'});
   try{if(navigator.canShare?.({files:[file]})){await navigator.share({files:[file],text:shareText()});return}}catch(e){if(e?.name==='AbortError')return}
   try{const a=document.createElement('a');a.href=URL.createObjectURL(curBlob);a.download=fn;document.body.append(a);a.click();a.remove();toast('已下載，打開 IG 限動選這張圖');return}catch(e){}
  }
